@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Suraj Dhakad | Cloud & DevOps Engineer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-alt: #020617;
+      --card: #020617;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.18);
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --chip-bg: #020617;
+      --border-subtle: #1f2937;
+      --danger: #ef4444;
+      --success: #22c55e;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(56,189,248,0.2), transparent 50%),
+        radial-gradient(circle at bottom, rgba(129,140,248,0.16), transparent 55%),
+        #020617;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 28px auto 64px;
+      padding: 0 16px;
+    }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(135deg, #020617 0%, #0b1120 35%, #020617 100%);
+      border-radius: 18px;
+      border: 1px solid rgba(148,163,184,0.16);
+      padding: 26px 22px 20px;
+      box-shadow:
+        0 22px 40px rgba(15,23,42,0.7),
+        0 0 0 1px rgba(15,23,42,0.75) inset;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+      animation: floatUp 0.6s ease-out;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 0 0, rgba(56,189,248,0.18), transparent 55%),
+        radial-gradient(circle at 100% 20%, rgba(14,165,233,0.18), transparent 55%);
+      opacity: 0.7;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    .header-main {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .heading-block h1 {
+      font-size: clamp(2.1rem, 3vw, 2.6rem);
+      letter-spacing: 0.04em;
+    }
+
+    .heading-block h2 {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    .tagline {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      max-width: 480px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: none;
+      background: #0a66c2;
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 10px 20px rgba(15,23,42,0.7);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 30px rgba(15,23,42,0.9);
+      background: #0b5ab0;
+    }
+
+    .mini-links {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .mini-links a {
+      margin-right: 10px;
+    }
+
+    .header-meta {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .meta-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.8);
+      border: 1px solid rgba(148,163,184,0.25);
+    }
+
+    /* SECTIONS */
+    main {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    section {
+      background: rgba(15,23,42,0.96);
+      border-radius: 16px;
+      border: 1px solid var(--border-subtle);
+      padding: 18px 18px 16px;
+      animation: floatUp 0.6s ease-out;
+      animation-fill-mode: both;
+    }
+
+    section:nth-of-type(1) { animation-delay: 0.05s; }
+    section:nth-of-type(2) { animation-delay: 0.08s; }
+    section:nth-of-type(3) { animation-delay: 0.11s; }
+    section:nth-of-type(4) { animation-delay: 0.14s; }
+    section:nth-of-type(5) { animation-delay: 0.17s; }
+
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #e5e7eb;
+    }
+
+    .section-title span.bar {
+      display: block;
+      width: 30px;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .about-text {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      border: 1px solid rgba(148,163,184,0.25);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1.4fr);
+      gap: 18px;
+    }
+
+    .item {
+      margin-bottom: 10px;
+    }
+
+    .item-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .item-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .item-bullets {
+      margin-top: 6px;
+      padding-left: 18px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .item-bullets li + li {
+      margin-top: 3px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 0.78rem;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.28);
+      color: var(--text-muted);
+      margin-left: 4px;
+    }
+
+    /* PROJECT CARDS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 960px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .project-card {
+      background: radial-gradient(circle at top left, var(--accent-soft), transparent 55%);
+      border-radius: 14px;
+      border: 1px solid rgba(148,163,184,0.32);
+      padding: 12px 12px 11px;
+      position: relative;
+      overflow: hidden;
+      transition:
+        transform 0.16s ease-out,
+        box-shadow 0.16s ease-out,
+        border-color 0.16s ease-out,
+        background 0.16s ease-out;
+      cursor: default;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 30px rgba(15,23,42,0.9);
+      border-color: rgba(56,189,248,0.8);
+      background: radial-gradient(circle at top right, rgba(56,189,248,0.28), transparent 60%);
+    }
+
+    .project-name {
+      font-size: 0.94rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .project-desc {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 0.76rem;
+    }
+
+    .project-tag {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.94);
+      border: 1px solid rgba(148,163,184,0.45);
+      color: var(--text-muted);
+    }
+
+    .project-meta-link {
+      font-size: 0.8rem;
+      margin-top: 4px;
+    }
+
+    /* CONTACT FORM */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.4fr);
+      gap: 16px;
+    }
+
+    .contact-text {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    form {
+      display: grid;
+      gap: 10px;
+    }
+
+    label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+    }
+
+    input, textarea {
+      width: 100%;
+      margin-top: 3px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: #020617;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(56,189,248,0.6);
+      background: #020617;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.7);
+      background: #020617;
+      color: var(--text-main);
+      font-weight: 500;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #020617;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 20px rgba(15,23,42,0.7);
+    }
+
+    .form-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .status {
+      margin-top: 6px;
+      font-size: 0.8rem;
+    }
+
+    .status.success {
+      color: var(--success);
+    }
+
+    .status.error {
+      color: var(--danger);
+    }
+
+    footer {
+      margin-top: 22px;
+      font-size: 0.78rem;
+      color: #6b7280;
+      text-align: center;
+    }
+
+    /* ANIMATIONS */
+    @keyframes floatUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .two-col,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      header {
+        padding: 22px 16px 18px;
+      }
+      section {
+        padding: 16px 14px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-main">
+      <div class="heading-block">
+        <h1>Suraj Dhakad</h1>
+        <h2>Cloud &amp; DevOps Engineer</h2>
+        <p class="tagline">
+          I build automated CI/CD pipelines, cloud-native infrastructure and production-ready environments on AWS,
+          with a focus on reliability, scalability and clean DevOps practices.
+        </p>
+      </div>
+
+      <div class="header-actions">
+        <a class="btn-primary"
+           href="https://www.linkedin.com/in/surajdhakad007/"
+           target="_blank">
+          Connect on LinkedIn
+        </a>
+        <div class="mini-links">
+          <a href="mailto:surajdhakad80@gmail.com">Email</a> ·
+          <a href="https://github.com/surajdhakad007" target="_blank">GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-meta">
+      <span class="meta-pill">📍 Gurugram, Haryana, India</span>
+      <span class="meta-pill">📞 +91 6263734389</span>
+      <span class="meta-pill">☁️ AWS · Docker · Kubernetes · Jenkins · CI/CD · Github · Linux · Terraform</span>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ABOUT -->
+    <section>
+      <div class="section-title">
+        <span class="bar"></span> About
+      </div>
+      <p class="about-text">
+        I’m a Cloud &amp; DevOps Engineer focused on building automated infrastructure and CI/CD pipelines on AWS.
+        I enjoy working with Linux, containers, GitHub Actions, and configuration management tools to make deployments
+        consistent and repeatable. I’m continuously learning and practicing with hands-on projects like Containerized a MERN stack application using Docker and Docker Compose, and CI/CD Pipeline with jenkins, Docker, Kubernetes.
+      </p>
+    </section>
+
+    <!-- SKILLS & CERTS -->
+    <section class="two-col">
+      <div>
+        <div class="section-title">
+          <span class="bar"></span> Skills
+        </div>
+        <div class="item">
+          <div class="item-title">Cloud &amp; Platform</div>
+          <div class="chips">
+            <span class="chip">AWS (EC2, S3, IAM, VPC)</span>
+            <span class="chip">Linux (RHEL, Ubuntu)</span>
+            <span class="chip">Networking &amp; Security Groups</span>
+          </div>
+        </div>
+        <div class="item">
+          <div class="item-title">DevOps &amp; Automation</div>
+          <div class="chips">
+            <span class="chip">Git &amp; GitHub</span>
+            <span class="chip">GitHub Actions (CI/CD)</span>
+            <span class="chip">Docker</span>
+            <span class="chip">Kubernetes (basics)</span>
+            <span class="chip">Terraform</span>
+            <span class="chip">Shell Scripting</span>
+            <span class="chip">Monitoring Basics</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-title">
+          <span class="bar"></span> Certifications &amp; Training
+        </div>
+        <div class="item">
+          <div class="item-title">DevOps Internship Certificate at HOTWAX Systems Pvt. Ltd.</div>
+          <div class="item-sub">I was acquired knowledge on various tools and technologies like Docker, Kubernetes, AWS services(EC2, IAM, VPC), jenkins</div>
+          <div class="item-sub">3 Months Internship Completed</div>
+        </div>
+    </section>
+
+    <!-- PROJECT CARDS -->
+    <section>
+      <div class="section-title">
+        <span class="bar"></span> Projects
+      </div>
+
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-name">Containerized a MERN stack application </div>
+          <div class="project-desc">
+            <p>Streamlined development and deployment process. </p>
+            <p> Ensured easy scalability and environment consistency.</p>
+          </div>
+          <div class="project-tags">
+            <span class="project-tag">Docker </span>
+            <span class="project-tag">Docker Compose</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-name">CI/CD Pipeline with Jenkins, Docker, Kubernetes</div>
+          <div class="project-desc">
+            Built an end-to-end CI/CD pipeline using Jenkins, Git, Docker, and Kubernetes.
+Integrated SonarQube for static code analysis.
+Improved deployment speed and reliability through automation.
+          </div>
+          <div class="project-tags">
+            <span class="project-tag">Jenkins</span>
+            <span class="project-tag">Docker</span>
+            <span class="project-tag">Kubernetes</span>
+          </div>
+        </div>
+    </section>
+
+    <!-- EDUCATION / EXTRA -->
+    <section class="two-col">
+      <div>
+        <div class="section-title">
+          <span class="bar"></span> Education
+        </div>
+        <div class="item">
+          <div class="item-title">Master of Computer application -(Dec 2023 – June 2025)</div>
+          <div class="item-sub">Sage University, Indore</div>
+        </div>
+        <div class="item">
+          <div class="item-title">Bachelor of Science in Computer ScienceApr -(2021 – June 2023)</div>
+          <div class="item-sub">Vikram University, Ujjain</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-title">
+          <span class="bar"></span> Quick Info
+        </div>
+        <div class="item-sub">
+          <div>🌐 Languages: English, Hindi</div>
+          <div> </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section>
+      <div class="section-title">
+        <span class="bar"></span> Contact
+      </div>
+
+      <div class="contact-grid">
+        <div>
+          <p class="contact-text">
+            Get in Touch.
+          </p>
+          <p class="contact-text" style="margin-top:6px;">
+            <b>Email:</b> <a href="mailto:surajdhakad80@gmail.com">Surajdhakad80@gmail.com</a><br />
+            <b>GitHub:</b> <a href="https://github.com/surajdhakad007" target="_blank">Surajdhakad007</a><br />
+            <b>LinkedIn:</b> <a href="https://www.linkedin.com/in/surajdhakad007/" target="_blank">surajdhakad007/</a>
+          </p>
+        </div>
+</form>            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    &copy; 2025 · Built by Suraj bhai.
+  </footer>
+</div>
+
+</body>
+</html>
